@@ -29,6 +29,9 @@
 #include "commondefs.h"
 #ifdef XWINDOW
 #include "xwinmandefs.h"
+#elif defined(LIBRETRO)
+#include "lisp2cdefs.h"
+#include "libretrodefs.h"
 #endif
 
 #ifdef DOS
@@ -104,6 +107,8 @@ void KB_beep(LispPTR *args) /* args[0] :	ON/OFF flag
 {
 #if   XWINDOW
   if (args[0] == ATOM_T) beep_Xkeyboard(currentdsp);
+#elif defined(LIBRETRO)
+  retro_beep(args[0] == ATOM_T, (int)LispIntToCInt(args[1]));
 #elif DOS
   if (args[0] == ATOM_T) {
     bell_status_word = inp(0x61);

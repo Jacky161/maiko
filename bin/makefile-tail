@@ -1008,6 +1008,10 @@ $(OBJECTDIR)xwinman.o: $(SRCDIR)xwinman.c $(REQUIRED-INCS) \
 $(OBJECTDIR)sdl.o: $(SRCDIR)sdl.c $(REQUIRED-INCS)
 	$(CC) $(RFLAGS) $(SRCDIR)sdl.c -o $(OBJECTDIR)sdl.o
 
+$(OBJECTDIR)libretro.o: $(SRCDIR)libretro.c $(REQUIRED-INCS) \
+	$(INCDIR)libretro.h $(INCDIR)libretrodefs.h
+	$(CC) $(RFLAGS) $(SRCDIR)libretro.c -o $(OBJECTDIR)libretro.o
+
 $(OBJECTDIR)foreign.o: $(SRCDIR)foreign.c $(REQUIRED-INCS) \
 	$(INCDIR)/foreigndefs.h
 	$(CC) $(RFLAGS) $(SRCDIR)foreign.c -o $(OBJECTDIR)foreign.o

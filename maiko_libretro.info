@@ -1,0 +1,22 @@
+# Software Information
+display_name = "Xerox / Venue - Medley Interlisp (Maiko)"
+authors = "Venue / Interlisp.org"
+supported_extensions = "sysout|virtualmem|vm"
+corename = "Maiko"
+categories = "Emulator"
+license = "MIT"
+permissions = ""
+display_version = "3.51"
+
+# Hardware Information
+manufacturer = "Xerox / Venue"
+systemname = "D-Machine / Medley Interlisp"
+systemid = "maiko"
+
+# Libretro Features
+database = "Maiko"
+supports_no_game = "false"
+needs_fullpath = "true"
+disk_control = "false"
+is_experimental = "true"
+description = "Maiko virtual machine and emulator for the Medley Interlisp environment."

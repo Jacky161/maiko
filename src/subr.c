@@ -70,6 +70,10 @@
 #include "llcolordefs.h"
 #endif
 
+#ifdef LIBRETRO
+#include "libretrodefs.h"
+#endif
+
 extern LispPTR *PENDINGINTERRUPT68k;
 
 /***********************************************************/
@@ -785,6 +789,13 @@ void OP_subrcall(int subr_no, int argnum) {
     }
 #endif /* LPSOLVE */
   case sb_YIELD: {
+#ifdef LIBRETRO
+      POP_SUBR_ARGS;
+      retro_frame_complete = 1;
+      Irq_Stk_End = Irq_Stk_Check = 0;
+      TopOfStack = ATOM_T;
+      break;
+#else
       struct timespec rqts = {0, 833333};
       unsigned sleepnanos;
       POP_SUBR_ARGS;
@@ -797,6 +808,7 @@ void OP_subrcall(int subr_no, int argnum) {
       nanosleep(&rqts, NULL);
       TopOfStack = ATOM_T;
       break;
+#endif
   }
     default: {
       char errtext[200];

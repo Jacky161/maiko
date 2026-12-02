@@ -85,7 +85,7 @@ LispPTR N_OP_misc7(LispPTR arg1, LispPTR arg2, LispPTR arg3, LispPTR arg4, LispP
   }
 
 
-#if defined(XWINDOW) || defined(SDL)
+#if defined(XWINDOW) || defined(SDL) || defined(LIBRETRO)
   if (in_display_segment(base)) {
     /* NB: base + offset doesn't need WORDPTR() wrapper */
     flush_display_ptrregion(base + offset, 0, 16, 1);

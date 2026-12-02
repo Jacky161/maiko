@@ -26,6 +26,10 @@ ifeq ($(USE_DISPLAY),sdl)
   include linux-sdl.mk
   DEFAULT_TARGET := ../$(OSARCHNAME)/lde ../$(OSARCHNAME)/ldesdl
 endif
+ifeq ($(USE_DISPLAY),libretro)
+  include linux-libretro.mk
+  DEFAULT_TARGET := ../$(OSARCHNAME)/maiko_libretro.so
+endif
 ifeq ($(USE_DISPLAY),init)
   include linux-x.mk
   DEFAULT_TARGET := ../$(OSARCHNAME)/ldeinit

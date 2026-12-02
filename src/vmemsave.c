@@ -10,6 +10,10 @@
 
 #include "version.h"
 
+#ifdef LIBRETRO
+#include "libretrodefs.h"
+#endif
+
 /*
 *	vmemsave.c
 *
@@ -536,5 +540,9 @@ void lisp_finish(int exit_status) {
 #ifdef DOS
   exit_host_filesystem();
 #endif /* DOS */
+#ifdef LIBRETRO
+  retro_shutdown_requested();
+  return;
+#endif
   exit(exit_status);
 }

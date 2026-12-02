@@ -47,6 +47,10 @@ extern DLword *DISP_MAX_Address;
 #define DISPLAYBUFFER
 #endif /* SDL */
 
+#ifdef LIBRETRO
+#define DISPLAYBUFFER
+#endif /* LIBRETRO */
+
 #ifdef DOS
 #define DISPLAYBUFFER
 #endif /* DOS */

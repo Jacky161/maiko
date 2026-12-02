@@ -83,6 +83,10 @@ extern int MonoOrColor;
 extern void sdl_notify_damage(int, int, int, int);
 #endif /* SDL */
 
+#ifdef LIBRETRO
+#include "libretrodefs.h"
+#endif /* LIBRETRO */
+
 #ifdef XWINDOW
 DLword *DisplayRegion68k_end_addr;
 extern int *Xdisplay; /* DAANGER -jarl nilsson 27-apr-92 */
@@ -183,6 +187,10 @@ void init_display2(DLword *display_addr, unsigned display_max)
   displaywidth = sdl_displaywidth;
   displayheight = sdl_displayheight;
 #endif /* SDL */
+#if (defined(LIBRETRO))
+  displaywidth = retro_displaywidth;
+  displayheight = retro_displayheight;
+#endif /* LIBRETRO */
   DisplayRasterWidth = displaywidth / BITSPER_DLWORD;
 
   if ((displaywidth * displayheight) > display_max) { displayheight = display_max / displaywidth; }
@@ -199,6 +207,9 @@ void init_display2(DLword *display_addr, unsigned display_max)
 #ifdef SDL
   DisplayType = SUN2BW;
 #endif /* SDL */
+#ifdef LIBRETRO
+  DisplayType = SUN2BW;
+#endif /* LIBRETRO */
   init_cursor();
   DisplayByteSize = ((displaywidth * displayheight / 8 + ((unsigned)getpagesize() - 1)) & (unsigned)-getpagesize());
 
@@ -273,6 +284,9 @@ void flush_display_buffer(void) {
 #ifdef SDL
   sdl_notify_damage(0, 0, sdl_displaywidth, sdl_displayheight);
 #endif
+#ifdef LIBRETRO
+  retro_notify_damage(0, 0, retro_displaywidth, retro_displayheight);
+#endif
 #ifdef XWINDOW
   (currentdsp->bitblt_to_screen)(currentdsp, DisplayRegion68k, currentdsp->Visible.x,
                                  currentdsp->Visible.y, currentdsp->Visible.width,
@@ -303,6 +317,9 @@ void flush_display_region(int x, int y, int w, int h)
   //  printf("flush_display_region %d %d %d %d\n", x, y, w, h);
 #ifdef SDL
   sdl_notify_damage(x, y, w, h);
+#endif
+#ifdef LIBRETRO
+  retro_notify_damage(x, y, w, h);
 #endif
 #if (defined(XWINDOW) || defined(DOS))
   TPRINT(("Enter flush_display_region x=%d, y=%d, w=%d, h=%d\n", x, y, w, h));
@@ -350,6 +367,9 @@ void flush_display_lineregion(UNSIGNED x, DLword *ybase, int w, int h)
 #ifdef SDL
   sdl_notify_damage(x, y, w, h);
 #endif
+#ifdef LIBRETRO
+  retro_notify_damage((int)x, y, w, h);
+#endif
 #if (defined(XWINDOW) || defined(DOS))
   TPRINT(("Enter flush_display_lineregion x=%p, y=%d, w=%d, h=%d\n", (void *)x, y, w, h));
   (currentdsp->bitblt_to_screen)(currentdsp, DisplayRegion68k, x, y, w, h);
@@ -383,6 +403,9 @@ void flush_display_ptrregion(DLword *ybase, UNSIGNED bitoffset, int w, int h)
   //  printf("flush_display_ptrregion %d %d %d %d\n", x, y, w, h);
 #ifdef SDL
   sdl_notify_damage(x, y, w, h);
+#endif
+#ifdef LIBRETRO
+  retro_notify_damage(x, y, w, h);
 #endif
 #if   (defined(XWINDOW) || defined(DOS))
   TPRINT(("Enter flush_display_ptrregion\n x=%d, y=%d, w=%d, h=%d\n", x, y, w, h));

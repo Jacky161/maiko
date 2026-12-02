@@ -211,7 +211,7 @@ LispPTR unix_getparm(LispPTR *args) {
   } else if (strcmp(envname, "DISPLAY") == 0) {
 #if defined(XWINDOW)
     envvalue = "X";
-#elif defined(SDL)
+#elif defined(SDL) || defined(LIBRETRO)
     envvalue = "SDL";
 #elif defined(DISPLAYBUFFER)
     envvalue = "BUFFERED";

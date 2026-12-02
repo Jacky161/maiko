@@ -18,6 +18,13 @@ extern jmp_buf jmpbuf;
 
 extern	unsigned int TIMEOUT_TIME;
 
+#ifdef LIBRETRO
+#define SETJMP(x) do {} while (0)
+#define TIMEOUT(exp) INTRSAFE(exp)
+#define TIMEOUT0(exp) INTRSAFE0(exp)
+#define S_TOUT(exp) (exp)
+#define ERRSETJMP(rval) do {} while (0)
+#else
 #define	SETJMP(x)	\
   do {				\
     if(setjmp(jmpbuf) != 0) return(x);		\
@@ -53,6 +60,7 @@ extern	unsigned int TIMEOUT_TIME;
 	return(rval);					\
       }							\
   } while (0)
+#endif /* LIBRETRO */
 
 
 /************************************************************************/

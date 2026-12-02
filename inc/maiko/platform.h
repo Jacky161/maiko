@@ -209,4 +209,13 @@
 #  error "Could not detect system architecture."
 #endif
 
+#ifdef LIBRETRO
+#  ifndef MAIKO_EMULATE_TIMER_INTERRUPTS
+#    define MAIKO_EMULATE_TIMER_INTERRUPTS 1
+#  endif
+#  ifndef MAIKO_EMULATE_ASYNC_INTERRUPTS
+#    define MAIKO_EMULATE_ASYNC_INTERRUPTS 1
+#  endif
+#endif
+
 #endif /* MAIKO_PLATFORM_H */

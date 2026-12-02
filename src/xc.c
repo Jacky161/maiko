@@ -102,6 +102,8 @@
 #include "xwinmandefs.h"
 #elif defined(SDL)
 #include "sdldefs.h"
+#elif defined(LIBRETRO)
+#include "libretrodefs.h"
 #endif
 #include "z2defs.h"
 
@@ -678,6 +680,9 @@ nextopcode:
       EXT;
       OP_subrcall(Get_BYTE_PCMAC1, Get_BYTE_PCMAC2);
       RET;
+#ifdef LIBRETRO
+      if (retro_frame_complete) goto check_interrupt;
+#endif
       nextop0;
     }
     case 0176:
@@ -1244,6 +1249,12 @@ check_interrupt:
         goto re_check_stack;
       }
     }
+#ifdef LIBRETRO
+    if (retro_frame_complete) {
+      EXT;
+      return;
+    }
+#endif
   }
   nextop0;
 }

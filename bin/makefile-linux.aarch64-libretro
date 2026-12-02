@@ -1,0 +1,6 @@
+# Options for Linux, ARM64 and libretro
+
+USE_DISPLAY=libretro
+USE_LIBBSD=T
+
+include linux-common.mk

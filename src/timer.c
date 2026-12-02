@@ -439,6 +439,7 @@ int TIMER_INTERVAL = 10000;
 /*									*/
 /************************************************************************/
 
+#ifndef LIBRETRO
 static void int_timer_service(int sig)
 {
   /* this may have to do more in the future, like check for nested interrupts,
@@ -498,6 +499,7 @@ static void int_timer_init(void)
   DBPRINT(("Timer interval set to %ld usec\n", (long)timert.it_value.tv_usec));
 #endif /* DOS */
 }
+#endif /* !LIBRETRO */
 
 /************************************************************************/
 /*									*/
@@ -547,6 +549,7 @@ void int_io_close(int fd)
 /*									*/
 /************************************************************************/
 
+#ifndef LIBRETRO
 static void int_io_service(int sig, siginfo_t *siginfo, void *v)
 {
   IO_Signalled = TRUE;
@@ -591,6 +594,7 @@ static void int_io_init(void) {
 #endif /* USE_DLPI */
 #endif /* DOS MAIKO_OS_HAIKU */
 }
+#endif /* !LIBRETRO */
 
 /************************************************************************/
 /*									*/
@@ -604,6 +608,7 @@ static void int_io_init(void) {
 /************************************************************************/
 
 void int_block(void) {
+#ifndef LIBRETRO
 /* temporarily turn off interrupts */
 #ifdef DOS
   _dos_setvect(0x1c, prev_int_1c);
@@ -621,6 +626,7 @@ void int_block(void) {
 #endif
   sigprocmask(SIG_BLOCK, &signals, NULL);
 #endif /* DOS */
+#endif /* !LIBRETRO */
 }
 
 /************************************************************************/
@@ -635,6 +641,7 @@ void int_block(void) {
 /************************************************************************/
 
 void int_unblock(void) {
+#ifndef LIBRETRO
 #ifdef DOS
   _dos_setvect(0x1c, DOStimer);
 #else /* DOS */
@@ -651,6 +658,7 @@ void int_unblock(void) {
 #endif
   sigprocmask(SIG_UNBLOCK, &signals, NULL);
 #endif /* DOS */
+#endif /* !LIBRETRO */
 }
 
 #ifdef FLTINT
@@ -719,6 +727,7 @@ void int_fp_init(void) {
 
 extern jmp_buf jmpbuf;
 jmp_buf jmpbuf;
+#ifndef LIBRETRO
 static void timeout_error(int sig) {
   longjmp(jmpbuf, 1);
 }
@@ -837,6 +846,7 @@ static void int_panic_init(void) {
 
   DBPRINT(("Panic interrupts enabled\n"));
 }
+#endif /* !LIBRETRO */
 
 /************************************************************************/
 /*									*/
@@ -847,6 +857,7 @@ static void int_panic_init(void) {
 /************************************************************************/
 
 void int_init(void) {
+#ifndef LIBRETRO
   int_timer_init(); /* periodic interrupt timer */
   int_io_init();    /* SIGIO async I/O handlers */
   int_file_init();  /* file-io TIMEOUT support */
@@ -857,6 +868,7 @@ void int_init(void) {
 #endif
 
   int_unblock(); /* Turn on interrupts */
+#endif /* !LIBRETRO */
 }
 
 #ifdef DOS

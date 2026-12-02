@@ -1,0 +1,8 @@
+# Options for Linux, Intel x86_64 and libretro
+
+GCC_CFLAGS := -m64 $(GCC_CFLAGS)
+CLANG_CFLAGS := -m64 $(CLANG_CFLAGS)
+USE_DISPLAY=libretro
+USE_LIBBSD=T
+
+include linux-common.mk

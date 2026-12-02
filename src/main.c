@@ -343,6 +343,7 @@ extern int pixelScale;
 /*									*/
 /************************************************************************/
 
+#ifndef LIBRETRO
 int main(int argc, char *argv[])
 {
   int i;
@@ -789,6 +790,7 @@ int main(int argc, char *argv[])
   start_lisp();
   return (0);
 }
+#endif /* !LIBRETRO */
 
 /************************************************************************/
 /*									*/
@@ -842,7 +844,9 @@ void start_lisp(void) {
 #ifdef DOS
   _dpmi_lockregion((void *)&dispatch, 32768);
 #endif /* DOS */
+#ifndef LIBRETRO
   dispatch();
+#endif
 }
 
 void print_info_lines(void) {

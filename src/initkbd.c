@@ -447,6 +447,8 @@ void keyboardtype(int fd)
     type = KB_DOS;
 #elif SDL
     type = KB_SDL;
+#elif LIBRETRO
+    type = KB_SDL;
 #endif /* XWINDOW */
   } /* if end */
   else {
@@ -498,11 +500,11 @@ void keyboardtype(int fd)
       InterfacePage->devconfig |= KB_SUN3 - MIN_KEYTYPE; /* 10 */
       break;
 #endif /* XWINDOW */
-#ifdef SDL
+#if defined(SDL) || defined(LIBRETRO)
   case KB_SDL:
     InterfacePage->devconfig |= KB_SUN3 - MIN_KEYTYPE; /* 10 */
     break;
-#endif /* SDL */
+#endif /* SDL || LIBRETRO */
 #ifdef DOS
     case KB_DOS:
       SUNLispKeyMap = DOSLispKeyMap_101;

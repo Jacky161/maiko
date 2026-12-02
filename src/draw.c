@@ -285,7 +285,7 @@ int N_OP_drawline(LispPTR ptr, int curbit, int xsize, int width, int ysize, int 
       if (start_x > end_x) start_x = end_x;
       if (start_y > end_y) start_y = end_y;
 
-#if defined(XWINDOW) || defined(BYTESWAP)
+#if defined(XWINDOW) || defined(BYTESWAP) || defined(LIBRETRO)
       flush_display_region(start_x, start_y, w, h);
 #endif /* XWINDOW */
     }

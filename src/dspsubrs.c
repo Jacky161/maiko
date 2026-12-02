@@ -23,6 +23,8 @@
 #include "xlspwindefs.h"   // for lisp_Xvideocolor, set_Xmouseposition
 #elif defined(SDL)
 #include "sdldefs.h"
+#elif defined(LIBRETRO)
+#include "libretrodefs.h"
 #endif
 
 extern int DebugDSP;
@@ -92,6 +94,13 @@ LispPTR DSP_VideoColor(LispPTR *args) /* args[0] :	black flag	*/
     return ATOM_T;
   else
     return NIL;
+#elif defined(LIBRETRO)
+  invert = args[0] & 0xFFFF;
+  retro_set_invert(invert);
+  if (invert)
+    return ATOM_T;
+  else
+    return NIL;
 #else
   return NIL;
 #endif
@@ -120,6 +129,8 @@ void DSP_Cursor(LispPTR *args, int argnum)
   Set_XCursor((int)(args[0] & 0xFFFF), (int)(args[1] & 0xFFFF));
 #elif defined(SDL)
   sdl_setCursor((int)(args[0] & 0xFFFF), (int)(args[1] & 0xFFFF));
+#elif defined(LIBRETRO)
+  retro_setCursor((int)(args[0] & 0xFFFF), (int)(args[1] & 0xFFFF));
 #endif /* XWINDOW */
 }
 
@@ -144,6 +155,11 @@ void DSP_SetMousePos(LispPTR *args)
   int y = (int)(GetSmalldata(args[1]));
   sdl_setMousePosition(x, y);
 #endif /* SDL */
+#ifdef LIBRETRO
+  int x = (int)(GetSmalldata(args[0]));
+  int y = (int)(GetSmalldata(args[1]));
+  retro_setMousePosition(x, y);
+#endif /* LIBRETRO */
 }
 
 /****************************************************
@@ -209,5 +225,7 @@ void flip_cursor(void) {
   Set_XCursor(Current_Hot_X, 15 - Current_Hot_Y);
 #elif defined(SDL)
   sdl_setCursor(0, 0); // TODO: keep track of the current hot_x and hot_y
+#elif defined(LIBRETRO)
+  retro_flipCursor();
 #endif /* XWINDOW */
 }
