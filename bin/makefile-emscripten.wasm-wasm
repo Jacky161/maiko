@@ -20,7 +20,7 @@ MEDLEY?=../../medley
 SYSOUT?=$(MEDLEY)/loadups/full.sysout
 
 LD = emcc
-LDFLAGS = -sUSE_SDL=2 -sASYNCIFY -sALLOW_MEMORY_GROWTH -sEXIT_RUNTIME=1 \
+LDFLAGS = -sUSE_SDL=2 -sASYNCIFY -sALLOW_MEMORY_GROWTH -sEXIT_RUNTIME=1 -sMODULARIZE -sEXPORTED_RUNTIME_METHODS=ENV -sEXPORT_NAME=Maiko -sEXPORTED_FUNCTIONS=_main,_emscripten_force_exit --emit-tsd ldesdl.d.ts \
 	--preload-file $(SYSOUT)@medley/loadups/full.sysout \
 	--preload-file $(MEDLEY)/loadups/whereis.hash@medley/loadups/whereis.hash \
 	--preload-file $(MEDLEY)/greetfiles/MEDLEYDIR-INIT.LCOM@usr/local/lde/site-init.lisp \
